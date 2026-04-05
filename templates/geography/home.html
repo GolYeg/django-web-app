@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}GeoMentor | Главная{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Образовательный веб-сервис на Django</p>
+      <h1>Изучайте страны, столицы и флаги в одном приложении.</h1>
+      <p class="hero-text">
+        GeoMentor объединяет краткие справки по странам, длинные карточки для повторения
+        и квизы, которые помогают закреплять материал по мировой географии.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{% url 'geography:countries' %}">Открыть материалы</a>
+        <a class="button button-secondary" href="{% url 'geography:capitals_quiz' %}">Начать квиз</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span class="stat-number">{{ summary_stats.countries }}</span>
+          <span class="stat-label">стран в базе</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-number">{{ summary_stats.cards }}</span>
+          <span class="stat-label">длинных карточек</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-number">{{ summary_stats.attempts }}</span>
+          <span class="stat-label">сохраненных попыток</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-number">{{ summary_stats.best_score }}%</span>
+          <span class="stat-label">лучший результат</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-grid">
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Популярные материалы</h2>
+        <p>С этих стран удобно начать повторение курса.</p>
+      </div>
+      <div class="card-list">
+        {% for country in featured_countries %}
+          <a class="country-card compact" href="{{ country.get_absolute_url }}">
+            <span class="country-flag">{{ country.flag }}</span>
+            <span class="country-name">{{ country.name_ru }}</span>
+            <span class="country-meta">{{ country.capital }} • {{ country.region }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Рекомендации для повторения</h2>
+        <p>Подсказки строятся на основе сохраненных попыток квиза.</p>
+      </div>
+      {% if insights.weakest_countries %}
+        <div class="card-list">
+          {% for country in insights.weakest_countries %}
+            <a class="country-card compact" href="{% url 'geography:country_detail' country.slug %}">
+              <span class="country-flag">{{ country.flag }}</span>
+              <span class="country-name">{{ country.name }}</span>
+              <span class="country-meta">Ошибок: {{ country.misses }} • {{ country.capital }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-state">Пока нет ошибок для анализа. Пройдите любой квиз, и здесь появятся персональные рекомендации.</p>
+      {% endif %}
+      <p class="hint-line">
+        Рекомендуемый следующий шаг:
+        {% if insights.suggested_mode == 'flags' %}
+          <a href="{% url 'geography:flags_quiz' %}">повторить квиз по флагам</a>
+        {% else %}
+          <a href="{% url 'geography:capitals_quiz' %}">повторить квиз по столицам</a>
+        {% endif %}
+      </p>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Последние результаты</h2>
+      <p>Сохраняйте попытки и отслеживайте прогресс по мере обучения.</p>
+    </div>
+    {% if recent_attempts %}
+      <div class="results-list">
+        {% for attempt in recent_attempts %}
+          <a class="result-row" href="{% url 'geography:result_detail' attempt.pk %}">
+            <span>{{ attempt.get_quiz_type_display }}</span>
+            <span>{{ attempt.score }}/{{ attempt.total }}</span>
+            <span>{{ attempt.percentage }}%</span>
+            <span>{{ attempt.created_at|date:"d.m.Y H:i" }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">Результатов пока нет. Попробуйте один из квизов.</p>
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}GeoMentor | Карточки{% endblock %}
+
+{% block content %}
+  <section class="page-intro">
+    <p class="eyebrow">Повторение материала</p>
+    <h1>Учебные карточки</h1>
+    <p>Здесь собраны длинные карточки по странам. Каждая карточка содержит 200–300 слов и помогает повторить географию, культуру, историю и экономику.</p>
+    <a class="button button-primary" href="{% url 'geography:study_card_create' %}">Добавить карточку</a>
+  </section>
+
+  {% if cards %}
+    <section class="flashcard-grid">
+      {% for card in cards %}
+        <article class="flashcard-item">
+          <div class="flashcard-head">
+            <span class="country-flag">{{ card.flag }}</span>
+            <div>
+              <h2>{{ card.country_name }}</h2>
+              <p>Столица: {{ card.capital }}</p>
+            </div>
+          </div>
+          <p class="flashcard-text">{{ card.summary }}</p>
+          <div class="form-actions">
+            <a class="button button-secondary" href="{% url 'geography:study_card_edit' card.pk %}">Редактировать</a>
+            {% if card.source_url %}
+              <a class="button button-secondary" href="{{ card.source_url }}" target="_blank" rel="noreferrer">Источник</a>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <section class="panel">
+      <p class="empty-state">Карточек пока нет. Добавьте первую карточку и соберите собственный набор.</p>
+    </section>
+  {% endif %}
+{% endblock %}

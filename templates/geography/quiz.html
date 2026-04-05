@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}GeoMentor | {{ title }}{% endblock %}
+
+{% block content %}
+  <section class="page-intro">
+    <p class="eyebrow">Интерактивная проверка знаний</p>
+    <h1>{{ title }}</h1>
+    <p>{{ intro }}</p>
+  </section>
+
+  <section class="quiz-stack">
+    <form class="stack-form" method="post" novalidate>
+      {% csrf_token %}
+      {% for question in question_cards %}
+        <article class="panel quiz-card">
+          <div class="panel-heading">
+            <h2>{{ forloop.counter }}. {{ question.prompt }}</h2>
+            <p>{{ question.subtitle }}</p>
+          </div>
+
+          {% if quiz_mode == 'flags' %}
+            <div class="flag-display">{{ question.flag }}</div>
+          {% endif %}
+
+          <div class="option-grid">
+            {% for option in question.field %}
+              <label class="option-card">
+                {{ option.tag }}
+                <span>{{ option.choice_label }}</span>
+              </label>
+            {% endfor %}
+          </div>
+
+          {% for error in question.field.errors %}
+            <small class="field-error">{{ error }}</small>
+          {% endfor %}
+        </article>
+      {% endfor %}
+
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">Проверить ответы</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}GeoMentor | Результат{% endblock %}
+
+{% block content %}
+  <section class="page-intro">
+    <p class="eyebrow">Детальный разбор</p>
+    <h1>{{ attempt.get_quiz_type_display }}</h1>
+    <p>Попытка от {{ attempt.created_at|date:"d.m.Y H:i" }}</p>
+  </section>
+
+  <section class="panel score-panel">
+    <div class="score-number">{{ attempt.percentage }}%</div>
+    <p>Правильных ответов: {{ attempt.score }} из {{ attempt.total }}</p>
+  </section>
+
+  <section class="result-detail-list">
+    {% for answer in attempt.answers.all %}
+      <article class="panel answer-card {% if answer.is_correct %}answer-good{% else %}answer-bad{% endif %}">
+        <div class="panel-heading">
+          <h2>{% if answer.flag_snapshot %}{{ answer.flag_snapshot }} {% endif %}{{ answer.prompt }}</h2>
+        </div>
+        <p>Ваш ответ: <strong>{{ answer.selected_answer }}</strong></p>
+        <p>Правильный ответ: <strong>{{ answer.correct_answer }}</strong></p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}

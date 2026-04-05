@@ -1,16 +1,37 @@
+{% load static %}
 <!doctype html>
 <html lang="ru">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}GeoMentor{% endblock %}</title>
-    <link rel="stylesheet" href="{% load static %}{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   </head>
   <body>
     <div class="page-shell">
-      <header class="site-header panel">
-        <a class="brand" href="{% url 'geography:home' %}">GeoMentor</a>
+      <header class="site-header">
+        <a class="brand" href="{% url 'geography:home' %}">
+          <span class="brand-mark">GeoMentor</span>
+          <span class="brand-note">география через практику</span>
+        </a>
+        <nav class="site-nav">
+          <a href="{% url 'geography:home' %}">Главная</a>
+          <a href="{% url 'geography:countries' %}">Страны</a>
+          <a href="{% url 'geography:study_cards' %}">Карточки</a>
+          <a href="{% url 'geography:capitals_quiz' %}">Столицы</a>
+          <a href="{% url 'geography:flags_quiz' %}">Флаги</a>
+          <a href="{% url 'geography:results' %}">Результаты</a>
+        </nav>
       </header>
+
+      {% if messages %}
+        <section class="flash-stack">
+          {% for message in messages %}
+            <div class="flash-message flash-{{ message.tags|default:'info' }}">{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+
       <main class="content">
         {% block content %}{% endblock %}
       </main>

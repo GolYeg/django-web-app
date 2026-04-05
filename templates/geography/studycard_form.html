@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}GeoMentor | {{ page_title }}{% endblock %}
+
+{% block content %}
+  <section class="page-intro">
+    <p class="eyebrow">Форма ввода данных</p>
+    <h1>{{ page_title }}</h1>
+    <p>Все поля обязательны. Для учебной карточки нужен связный текст на 200–300 слов.</p>
+  </section>
+
+  <section class="panel form-panel">
+    <form class="stack-form" method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <label class="field">
+          <span>{{ field.label }}</span>
+          {{ field }}
+          {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </label>
+      {% endfor %}
+      {% for error in form.non_field_errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">{{ submit_label }}</button>
+        <a class="button button-secondary" href="{% url 'geography:study_cards' %}">Вернуться к карточкам</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

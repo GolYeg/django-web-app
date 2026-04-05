@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}GeoMentor | Результаты{% endblock %}
+
+{% block content %}
+  <section class="page-intro">
+    <p class="eyebrow">Страница вывода информации</p>
+    <h1>История результатов</h1>
+    <p>Здесь сохраняются все завершенные попытки по квизам на флаги и столицы.</p>
+  </section>
+
+  <section class="panel">
+    {% if attempts %}
+      <div class="results-list">
+        {% for attempt in attempts %}
+          <a class="result-row" href="{% url 'geography:result_detail' attempt.pk %}">
+            <span>{{ attempt.get_quiz_type_display }}</span>
+            <span>{{ attempt.score }}/{{ attempt.total }}</span>
+            <span>{{ attempt.percentage }}%</span>
+            <span>{{ attempt.created_at|date:"d.m.Y H:i" }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">История пока пуста. После первого квиза здесь появятся сохраненные попытки.</p>
+    {% endif %}
+  </section>
+{% endblock %}

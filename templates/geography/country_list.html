@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}GeoMentor | Страны{% endblock %}
+
+{% block content %}
+  <section class="page-intro">
+    <p class="eyebrow">Учебные материалы</p>
+    <h1>Каталог стран</h1>
+    <p>Краткие справки по столицам, культуре, истории и сильным сторонам каждой страны.</p>
+  </section>
+
+  <section class="panel">
+    <form class="filter-form" method="get">
+      <label class="field">
+        <span>Фильтр по региону</span>
+        <select name="region">
+          <option value="">Все регионы</option>
+          {% for region in regions %}
+            <option value="{{ region }}" {% if region == active_region %}selected{% endif %}>{{ region }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field">
+        <span>Поиск по названию</span>
+        <input type="text" name="q" value="{{ query }}" placeholder="Например, Япония">
+      </label>
+      <button class="button button-primary" type="submit">Показать</button>
+    </form>
+  </section>
+
+  <section class="country-grid">
+    {% for country in countries %}
+      <article class="country-card">
+        <div class="country-card-top">
+          <span class="country-flag">{{ country.flag }}</span>
+          <div>
+            <h2>{{ country.name_ru }}</h2>
+            <p>{{ country.region }}</p>
+          </div>
+        </div>
+        <p>{{ country.tagline }}</p>
+        <ul class="info-list">
+          <li>Столица: {{ country.capital }}</li>
+          <li>Сильные стороны: {{ country.focus }}</li>
+        </ul>
+        <a class="button button-secondary" href="{{ country.get_absolute_url }}">Читать подробнее</a>
+      </article>
+    {% empty %}
+      <p class="empty-state">По выбранным условиям страны не найдены.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

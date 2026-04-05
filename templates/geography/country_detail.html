@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}GeoMentor | {{ country.name_ru }}{% endblock %}
+
+{% block content %}
+  <section class="detail-hero">
+    <div>
+      <p class="eyebrow">{{ country.region }}</p>
+      <h1>{{ country.flag }} {{ country.name_ru }}</h1>
+      <p class="hero-text">{{ country.tagline }}</p>
+    </div>
+    <div class="detail-summary">
+      <div class="summary-item">
+        <span class="summary-label">Столица</span>
+        <strong>{{ country.capital }}</strong>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Направление изучения</span>
+        <strong>{{ country.focus }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-grid">
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Кратко о стране</h2>
+      </div>
+      <p>{{ country.summary }}</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Чем страна известна</h2>
+      </div>
+      <p>{{ country.riches }}</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Культура</h2>
+      </div>
+      <p>{{ country.culture }}</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Историческая сводка</h2>
+      </div>
+      <p>{{ country.history }}</p>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Опорные факты</h2>
+    </div>
+    <ul class="fact-list">
+      {% for fact in country.facts %}
+        <li>{{ fact }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <h2>Источники</h2>
+      <p>Материал кратко пересказан по открытым энциклопедическим источникам.</p>
+    </div>
+    <div class="source-list">
+      {% for source in country.sources %}
+        <a href="{{ source.url }}" target="_blank" rel="noreferrer">{{ source.label }}</a>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
