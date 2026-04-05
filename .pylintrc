@@ -1,0 +1,15 @@
+[MASTER]
+load-plugins=pylint_django
+ignore=migrations
+ignore-paths=.*?/migrations/.*
+
+[django]
+django-settings-module=config.settings
+
+[MESSAGES CONTROL]
+disable=
+    missing-function-docstring,
+    too-few-public-methods
+
+[FORMAT]
+max-line-length=100
